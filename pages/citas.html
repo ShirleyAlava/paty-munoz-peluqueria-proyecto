@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario para agendar una cita en Paty Muñoz Peluquería.">
+  <title>Agendar cita | Paty Muñoz Peluquería</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/citas.css">
+  
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">
+        <img src="../imagenes/logo.jpg" alt="Logo de Paty Muñoz Peluquería" width="44" height="44">
+        <span>Paty Muñoz</span>
+      </a>
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+        <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Inicio</a></li>
+        <li><a href="servicios.html"><i class="fa-solid fa-scissors" aria-hidden="true"></i> Servicios</a></li>
+        <li><a href="galeria.html"><i class="fa-solid fa-images" aria-hidden="true"></i> Galería</a></li>
+        <li><a href="citas.html" aria-current="page"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Agendar cita</a></li>
+        <li><a href="paty.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Conoce a Paty</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <section class="portada portada-interna">
+    <div class="contenedor">
+      <p class="subtitulo">Reserva en línea</p>
+      <h1>Agendar cita</h1>
+      <p class="lema">Completa el formulario y te confirmaremos tu cita lo antes posible.</p>
+    </div>
+  </section>
+  <main id="contenido">
+    <section class="seccion">
+      <div class="contenedor">
+        <form class="formulario" action="/citas" method="post" autocomplete="on">
+          <fieldset>
+            <legend>Tus datos</legend>
+            <div class="campos">
+              <p class="campo campo-completo">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: María Pérez" minlength="3" maxlength="60" required>
+              </p>
+              <p class="campo">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required>
+              </p>
+              <p class="campo">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" pattern="09[0-9]{8}" placeholder="0991234567" aria-describedby="ayuda-telefono" required>
+                <span class="ayuda" id="ayuda-telefono">10 dígitos, empieza con 09.</span>
+              </p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tu cita</legend>
+            <div class="campos">
+              <p class="campo campo-completo">
+                <label for="servicio">Servicio</label>
+                <select id="servicio" name="servicio" required>
+                  <option value="">Selecciona un servicio</option>
+                  <optgroup label="Uñas">
+                    <option value="uñas-acrílicas">Uñas acrílicas</option>
+                    <option value="esmaltado-semipermanente">Esmaltado semipermanente</option>
+                    <option value="manicure-tradicional">Manicure tradicional</option>
+                    <option value="pedicure-tradicional">Pedicure tradicional</option>
+                  </optgroup>
+                  <optgroup label="Eventos">
+                    <option value="maquillaje-social">Maquillaje social</option>
+                    <option value="peinados">Peinados</option>
+                  </optgroup>
+                  <optgroup label="Cabello">
+                    <option value="diseño-de-cabello">Diseño de cabello</option>
+                    <option value="planchado">Planchado</option>
+                    <option value="cepillado">Cepillado</option>
+                    <option value="tinte-y-colorimetría">Tinte y colorimetría</option>
+                    <option value="tratamientos-capilares">Tratamientos capilares</option>
+                    <option value="mechas">Mechas</option>
+                    <option value="rayitos">Rayitos</option>
+                    <option value="balayage">Balayage</option>
+                    <option value="keratina">Keratina</option>
+                    <option value="antifrizz">Antifrizz</option>
+                  </optgroup>
+                  <optgroup label="Cejas y pestañas">
+                    <option value="diseño-de-cejas">Diseño de cejas</option>
+                    <option value="cejas-con-henna">Cejas con henna</option>
+                    <option value="lifting-de-pestañas">Lifting de pestañas</option>
+                    <option value="pestañas-punto-a-punto">Pestañas punto a punto</option>
+                  </optgroup>
+                </select>
+              </p>
+              <p class="campo">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" name="fecha" required>
+              </p>
+              <p class="campo">
+                <label for="hora">Hora</label>
+                <input type="time" id="hora" name="hora" min="08:00" max="19:00" aria-describedby="ayuda-hora" required>
+                <span class="ayuda" id="ayuda-hora">Entre 08:00 y 19:00.</span>
+              </p>
+              <fieldset class="opciones campo-completo">
+                <legend>Extras</legend>
+                <label><input type="checkbox" name="extra" value="lavado"> Lavado</label>
+                <label><input type="checkbox" name="extra" value="tratamiento"> Tratamiento</label>
+              </fieldset>
+              <p class="campo">
+                <label for="personas">Personas</label>
+                <input type="number" id="personas" name="personas" min="1" max="5" value="1">
+              </p>
+              <p class="campo campo-completo">
+                <label for="comentario">Comentario</label>
+                <textarea id="comentario" name="comentario" rows="4" maxlength="200" placeholder="Cuéntanos qué te gustaría (opcional)"></textarea>
+              </p>
+            </div>
+          </fieldset>
+
+          <div class="acciones">
+            <button type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar solicitud</button>
+            <button type="reset"><i class="fa-solid fa-eraser" aria-hidden="true"></i> Limpiar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-columnas">
+        <section>
+          <p class="marca-pie">Paty Muñoz</p>
+          <p>Peluquería y estética en Santo Domingo de los Tsáchilas. Atención personalizada de principio a fin.</p>
+        </section>
+        <section>
+          <h2>Contacto</h2>
+          <ul>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+593998207655">+593 099 820 7655</a></li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:patybravo2022@gmail.com">patybravo2022@gmail.com</a></li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> C. Cuicocha 104, Santo Domingo</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Síguenos</h2>
+          <ul>
+            <li><i class="fa-brands fa-instagram" aria-hidden="true"></i> <a href="https://www.instagram.com/paty_munoz_peluqueria" target="_blank" rel="noopener">Instagram</a></li>
+            <li><i class="fa-brands fa-facebook" aria-hidden="true"></i> <a href="https://www.facebook.com/share/1EDz4MDXEf/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Horario</h2>
+          <ul>
+            <li><i class="fa-regular fa-clock" aria-hidden="true"></i> Lunes a sábado</li>
+            <li><i class="fa-regular fa-calendar" aria-hidden="true"></i> Feriados: lunes a domingo</li>
+          </ul>
+        </section>
+      </div>
+      <p class="creditos">Proyecto académico de Shirley Alava y Alexis Bastidas · Fundamentos de Sistemas Web · ESPE Sede Santo Domingo</p>
+    </div>
+  </footer>
+</body>
+</html>
