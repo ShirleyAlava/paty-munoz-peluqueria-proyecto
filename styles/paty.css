@@ -285,7 +285,8 @@ mark {
   grid-template-columns: 1fr;
   gap: 12px;
   margin: 0 0 20px;
-  padding-left: 25px;
+  padding-left: 0;
+  list-style-position: inside;
 }
 
 .pasos li {
@@ -302,7 +303,14 @@ mark {
 .volver-arriba {
   display: inline-block;
   margin-top: 10px;
+  color: var(--color-enlace);
   font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.volver-arriba:hover {
+  text-decoration: underline;
 }
 
 .foto-perfil {
